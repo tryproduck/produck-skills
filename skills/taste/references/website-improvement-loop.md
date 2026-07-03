@@ -40,9 +40,20 @@ Recommended order:
 4. Promote proof.
 5. Rebuild feature sections into scan-first units.
 6. Align CTA treatment across the page.
-7. Remove weak decorations.
+7. Add a single premium interaction layer if the design thesis calls for it: WebGL/Three.js hero, kinetic text, cursor-reactive cards, or Higgsfield-generated visual assets.
+8. Remove weak decorations.
 
-## 4. Screenshot verification
+## 4. Immersive verification
+
+If you added WebGL, Three.js, animation, or generated media, verify concrete runtime signals before screenshotting:
+
+```bash
+npx -y chrome-devtools-axi eval "() => ({ canvases: document.querySelectorAll('canvas').length, reduceMotion: matchMedia('(prefers-reduced-motion: reduce)').matches })"
+```
+
+Also check the page still communicates if scripts fail or motion is reduced.
+
+## 5. Screenshot verification
 
 Capture after screenshots at the same viewport.
 
@@ -61,7 +72,7 @@ The result passes only if:
 - The design system feels more consistent.
 - No unsupported product claims were introduced.
 
-## 5. PR handoff
+## 6. PR handoff
 
 In the PR body or README, include:
 

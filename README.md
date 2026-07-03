@@ -47,6 +47,12 @@ We ran a one-shot website improvement benchmark on the same intentionally flawed
 
 Screenshots were captured at `1440 × 1100` with `npx -y chrome-devtools-axi`. The taste-guided pass was visibly strongest: clearer headline gravity, earlier proof, stronger CTA hierarchy, calmer spacing, and a more consistent design system.
 
+A second autoresearch loop used [Taste Labs](https://tastelabs.com/) as the reference for a higher bar: dark editorial staging, layered spatial hero composition, restrained CTA treatment, animation-ready hierarchy, and a WebGL/Three.js implementation path with static fallbacks.
+
+### Taste Labs reference
+
+![Taste Labs reference screenshot](docs/assets/taste-reference/tastelabs-reference.png)
+
 ### Baseline
 
 ![Baseline taste benchmark screenshot](docs/assets/taste-benchmark/baseline.png)
@@ -63,9 +69,9 @@ Screenshots were captured at `1440 × 1100` with `npx -y chrome-devtools-axi`. T
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Baseline | 1 | 2 | 1 | 1 | 2 | 1 |
 | Generic improvement | 3 | 3 | 2 | 3 | 3 | 3 |
-| Taste-guided improvement | 5 | 5 | 4 | 5 | 5 | 5 |
+| Taste-guided WebGL improvement | 5 | 5 | 4 | 5 | 5 | 5 |
 
-Benchmark source files live in [`examples/taste-benchmark`](examples/taste-benchmark), and the research-backed rubric lives in [`skills/taste/references/taste-principles.md`](skills/taste/references/taste-principles.md).
+Benchmark source files live in [`examples/taste-benchmark`](examples/taste-benchmark), the research-backed rubric lives in [`skills/taste/references/taste-principles.md`](skills/taste/references/taste-principles.md), and the immersive WebGL/Three.js/Higgsfield MCP guidance lives in [`skills/taste/references/immersive-landing-pages.md`](skills/taste/references/immersive-landing-pages.md).
 
 ---
 

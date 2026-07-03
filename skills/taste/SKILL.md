@@ -17,6 +17,7 @@ This skill is for agents asked to "make this look better," "polish the site," "i
 > - [`references/taste-principles.md`](references/taste-principles.md) — research-backed principles and the taste rubric.
 > - [`references/website-improvement-loop.md`](references/website-improvement-loop.md) — the step-by-step browser screenshot loop.
 > - [`references/benchmark-notes.md`](references/benchmark-notes.md) — one-shot before/after benchmark notes.
+> - [`references/immersive-landing-pages.md`](references/immersive-landing-pages.md) — Taste Labs-inspired WebGL, Three.js, animation, and Higgsfield MCP patterns.
 
 ---
 
@@ -76,14 +77,27 @@ Use:
 - One spacing rhythm, preferably based on 4px or 8px increments.
 - Two to three type sizes per section, not a new size for every line.
 
-### 2.4 Upgrade credibility early
+### 2.4 Use motion as a product surface
+
+Premium sites like Taste Labs do not add animation as confetti. They use motion to make the product thesis tactile: layered depth, cursor response, scroll choreography, and crisp editorial type.
+
+Use immersive treatment when the brand promise benefits from it:
+
+- **WebGL / Three.js:** Use one hero-stage canvas for depth, perspective, product metaphor, or spatial proof. Keep DOM text and CTAs outside the canvas.
+- **Animation:** Use GSAP/Framer/CSS motion for entrance, hover, and scroll states that reinforce reading order. Avoid endless unrelated movement.
+- **Higgsfield MCP:** When available, generate or restyle premium visual assets for hero cards, texture plates, storyboard frames, and before/after creative directions. Commit generated assets only when license and repo policy allow it.
+- **Fallbacks:** Always include static, mobile, and `prefers-reduced-motion` paths. A beautiful page that drops frames is not tasteful.
+
+See `references/immersive-landing-pages.md` before adding WebGL or generated media.
+
+### 2.5 Upgrade credibility early
 
 Add or elevate proof above the first long explanation:
 
 - Customer logos, user count, revenue/time saved, testimonial, case study metric, security/compliance note, founder/team credibility, or recognizable integration.
 - If no proof exists, add a sober proof placeholder only when the product already claims it elsewhere. Do not invent metrics.
 
-### 2.5 Improve copy only when it improves clarity
+### 2.6 Improve copy only when it improves clarity
 
 Taste includes words. Rewrite vague headings into outcome-led promises.
 
@@ -147,8 +161,9 @@ Make one coherent pass:
 3. Move proof above dense explanation.
 4. Convert feature lists into scan-first cards or rows.
 5. Use one visual motif repeatedly.
-6. Remove decorative elements that do not guide attention.
-7. Keep page weight and accessibility in view.
+6. If the page needs a premium feel, add one immersive layer: WebGL/Three.js hero, kinetic typography, cursor-reactive cards, or Higgsfield-generated art direction.
+7. Remove decorative elements that do not guide attention.
+8. Keep page weight and accessibility in view.
 
 ### Step 4 — Verify visually
 
@@ -182,6 +197,8 @@ Do not:
 - Hide real information behind vague marketing copy.
 - Use visual novelty where clarity is missing.
 - Ship without screenshots.
+- Add WebGL, Three.js, video, or AI-generated visuals without a static fallback.
+- Let animation obscure the headline, CTA, or proof.
 
 Do:
 
@@ -190,6 +207,7 @@ Do:
 - Make one action primary and all others visibly secondary.
 - Use real product UI, real customer language, or real workflow screenshots when available.
 - Keep accessibility: readable contrast, focus states, semantic headings, tap targets.
+- Pause or simplify animation on mobile, reduced motion, idle tabs, and weak connections.
 
 ---
 

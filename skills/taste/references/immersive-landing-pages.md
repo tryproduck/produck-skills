@@ -1,47 +1,58 @@
 # Immersive Landing Pages
 
-Use this when the desired page should feel closer to a high-end creative technology site than a standard SaaS template. Taste Labs is the reference pattern: dark editorial restraint, centered brand confidence, a large tactile hero object, layered cards in perspective, kinetic typography, and motion that makes the product thesis feel spatial.
+Use this when the desired page should feel closer to a high-end creative technology site than a standard SaaS template. Immersive does not mean loud. It means the signature visual or motion layer makes the thesis tactile.
 
-## Taste Labs reference traits
+## Reference traits worth copying conceptually
 
-Observed from `https://tastelabs.com/` with browser screenshots and DOM/script inspection:
+Do copy:
 
-- Dark stage with minimal chrome and a quiet nav.
-- Huge negative space before the visual payload.
-- One hero sculpture: layered cards arranged in 3D perspective around a luminous center.
-- Editorial typography with tight letter spacing, high contrast, and short lines.
-- GSAP, ScrollTrigger, Lenis, SplitText, and canvas-based sections for kinetic reading.
-- A real canvas appears deeper in the page; hero scripts are loaded from external bundles.
-- CTA is restrained but always findable.
+- Category-first positioning.
+- Severe editorial typography.
+- Sparse, confident copy.
+- Domain artifact collage.
+- One memorable interactive hero.
+- Research, lab, or company worldview.
+- Recruiting as proof of mission.
+- A bespoke motion layer on top of a simple semantic site.
+
+Do not copy blindly:
+
+- Exact black/white styling unless it fits the product thesis.
+- Per-letter animation everywhere.
+- Vague product language when the funnel needs self-serve clarity.
+- WebGL that exists only to look cool.
+- Visual mystery that weakens semantic clarity.
 
 ## When WebGL is worth it
 
-Use WebGL/Three.js only when it clarifies the brand or product metaphor:
+Use WebGL or Three.js only when it clarifies the brand or product metaphor:
 
 - Spatial product: maps, infrastructure, agents, layers, workflows, networks.
 - Premium proof: the company must feel technically exceptional.
-- Interactive demo: cursor/scroll motion helps explain the mechanism.
+- Interactive demo: cursor or scroll motion helps explain the mechanism.
 
-Do not add WebGL just to avoid empty space. If the same concept works as a static SVG, start there.
+Do not add WebGL just to avoid empty space. If the same concept works as a static SVG, HTML artifact collage, or CSS transform system, start there.
 
-## Three.js implementation bar
+## Signature interaction bar
 
-A tasteful Three.js layer has this structure:
+A tasteful signature interaction has this structure:
 
 1. DOM headline, copy, nav, and CTAs remain semantic HTML.
-2. Canvas is decorative or explanatory, not the only source of information.
-3. Renderer uses alpha, antialias, capped DPR, and clear resize cleanup.
-4. Geometry is simple: planes, instanced shapes, particles, or one compressed GLB.
-5. Motion is slow, cursor-reactive, and tied to the thesis.
+2. Motion reinforces the category thesis.
+3. One memorable interaction beats many templated effects.
+4. Canvas is decorative or explanatory, not the only source of information.
+5. Movement is slow, cursor-reactive or scroll-reactive, and never competes with reading.
 6. Mobile and reduced-motion users get a static poster or CSS-only layout.
-7. If WebGL fails, the page still reads correctly.
+7. If scripts fail, the page still reads correctly.
 
 Recommended stack:
 
-- Three.js or React Three Fiber for the scene.
+- Webflow or Framer for the marketing shell when speed matters.
+- Bespoke custom code for the one or two signature interactions.
+- Three.js or React Three Fiber for a scene with real spatial meaning.
 - GSAP/ScrollTrigger or Framer Motion for timeline choreography.
-- Lenis only when smooth scrolling materially improves the piece.
-- CSS transforms/opacity for UI motion outside the canvas.
+- Lottie for lightweight decorative motion only.
+- CSS transforms and opacity for UI motion outside a canvas.
 
 ## Performance guardrails
 
@@ -65,8 +76,8 @@ Use Higgsfield MCP for art direction, not unsupported claims. Good tasks:
 Prompt pattern:
 
 ```text
-Premium dark editorial WebGL-style hero texture for [product/category]:
-[layered visual metaphor], [material/lighting], [brand palette],
+Premium restrained editorial hero texture for [product/category]:
+[domain artifact metaphor], [material/lighting], [brand palette],
 clear focal point, no logos, no readable fake brand names, no fake metrics.
 ```
 
@@ -77,6 +88,6 @@ After generation, verify rights, dimensions, contrast, and file weight. Prefer l
 - Hero has one unmistakable focal object.
 - Text remains readable over or around the visual stage.
 - CTA is visible without competing against the animation.
-- Motion supports hierarchy: reveal, orbit, parallax, or hover feedback.
+- Motion supports hierarchy: reveal, orbit, parallax, hover feedback, or pointer response.
 - Reduced-motion screenshot still looks intentional.
 - The page wins at thumbnail size and does not look like a generic SaaS template.

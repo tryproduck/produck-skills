@@ -41,37 +41,21 @@ More user-experience skills are on the way.
 
 We ran a one-shot website improvement benchmark on the same intentionally flawed fictional SaaS landing page:
 
-1. **Baseline** — the original page.
-2. **Generic improvement** — a normal "make it modern" pass without the taste skill.
-3. **Taste-guided improvement** — the same task using the `taste` skill's rubric, sequence, and screenshot verification loop.
+1. **Baseline** — feature-led platform copy, generic dashboard UI, weak proof, and noisy hierarchy.
+2. **Taste-guided improvement** — the same page rebuilt with the `taste` skill's category thesis, worldview sequence, domain artifacts, rubric, and screenshot verification loop.
 
-Screenshots were captured at `1440 × 1100` with `npx -y chrome-devtools-axi`. The taste-guided pass was visibly strongest: clearer headline gravity, earlier proof, stronger CTA hierarchy, calmer spacing, and a more consistent design system.
+Screenshots were captured at `1440 × 1100` with `npx -y chrome-devtools-axi` and combined into one before/after asset so the improvement is reviewable at a glance.
 
-A second autoresearch loop used [Taste Labs](https://tastelabs.com/) as the reference for a higher bar: dark editorial staging, layered spatial hero composition, restrained CTA treatment, animation-ready hierarchy, and a WebGL/Three.js implementation path with static fallbacks.
+![Taste benchmark before and after comparison](docs/assets/taste-benchmark/improvement-from-baseline.png)
 
-### Taste Labs reference
+| Variant | Category idea | Worldview | Hierarchy | Clarity | Trust | Rhythm | CTA gravity | Domain specificity | Consistency |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 1 | 1 | 1 | 2 | 1 | 1 | 2 | 1 | 1 |
+| Taste-guided improvement | 5 | 5 | 5 | 5 | 4 | 5 | 5 | 5 | 5 |
 
-![Taste Labs reference screenshot](docs/assets/taste-reference/tastelabs-reference.png)
+The taste-guided pass is built around one category idea — **the judgment layer for product feedback** — and opens with the worldview that feedback is abundant while judgment is scarce. It replaces fake dashboard polish with domain artifacts: opportunity memos, accepted/rejected evidence, and decision briefs.
 
-### Baseline
-
-![Baseline taste benchmark screenshot](docs/assets/taste-benchmark/baseline.png)
-
-### Generic improvement without the taste skill
-
-![Generic improvement screenshot](docs/assets/taste-benchmark/generic-improvement.png)
-
-### Taste-guided improvement
-
-![Taste-guided improvement screenshot](docs/assets/taste-benchmark/taste-improvement.png)
-
-| Variant | Hierarchy | Clarity | Trust | Rhythm | CTA gravity | Consistency |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Baseline | 1 | 2 | 1 | 1 | 2 | 1 |
-| Generic improvement | 3 | 3 | 2 | 3 | 3 | 3 |
-| Taste-guided WebGL improvement | 5 | 5 | 4 | 5 | 5 | 5 |
-
-Benchmark source files live in [`examples/taste-benchmark`](examples/taste-benchmark), the research-backed rubric lives in [`skills/taste/references/taste-principles.md`](skills/taste/references/taste-principles.md), and the immersive WebGL/Three.js/Higgsfield MCP guidance lives in [`skills/taste/references/immersive-landing-pages.md`](skills/taste/references/immersive-landing-pages.md).
+Benchmark source files live in [`examples/taste-benchmark`](examples/taste-benchmark), the category-first rubric lives in [`skills/taste/references/taste-principles.md`](skills/taste/references/taste-principles.md), and the bespoke interaction guidance lives in [`skills/taste/references/immersive-landing-pages.md`](skills/taste/references/immersive-landing-pages.md).
 
 ---
 

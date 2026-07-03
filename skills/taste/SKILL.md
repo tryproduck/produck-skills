@@ -1,6 +1,6 @@
 ---
 name: taste
-description: Use when improving the visual taste, polish, trust, and conversion clarity of a website or product UI. Runs a visual hierarchy audit, applies a decisive design pass, and verifies the result with screenshots rather than subjective vibes.
+description: Use when improving the visual taste, positioning, polish, trust, and conversion clarity of a website or product UI. Runs a category-first visual audit, applies a decisive design pass, and verifies the result with screenshots rather than subjective vibes.
 license: Apache-2.0
 metadata:
   author: produck
@@ -11,27 +11,28 @@ metadata:
 
 **Purpose:** Upgrade a website from merely functional to visibly credible, high-intent, and conversion-ready in one focused pass.
 
-This skill is for agents asked to "make this look better," "polish the site," "improve the landing page," "make it feel premium," or "fix the design." Do not make random decorative changes. Taste is a system: hierarchy, restraint, alignment, rhythm, contrast, proof, and visual verification.
+This skill is for agents asked to "make this look better," "polish the site," "improve the landing page," "make it feel premium," or "fix the design." Do not make random decorative changes. Taste is a system: category, worldview, hierarchy, restraint, alignment, rhythm, contrast, proof, and visual verification.
 
 > Supporting files:
-> - [`references/taste-principles.md`](references/taste-principles.md) — research-backed principles and the taste rubric.
+> - [`references/taste-principles.md`](references/taste-principles.md) — category-first principles and the taste rubric.
 > - [`references/website-improvement-loop.md`](references/website-improvement-loop.md) — the step-by-step browser screenshot loop.
 > - [`references/benchmark-notes.md`](references/benchmark-notes.md) — one-shot before/after benchmark notes.
-> - [`references/immersive-landing-pages.md`](references/immersive-landing-pages.md) — Taste Labs-inspired WebGL, Three.js, animation, and Higgsfield MCP patterns.
+> - [`references/immersive-landing-pages.md`](references/immersive-landing-pages.md) — guidance for WebGL, animation, bespoke motion, and generated media.
 
 ---
 
 ## 1. Outcome
 
-A successful taste pass makes the page easier to understand before it makes the page prettier.
+A successful taste pass makes the page easier to believe before it makes the page prettier.
 
 The finished page should answer these questions within five seconds:
 
-1. **What is this?** The core promise is visible and specific.
-2. **Why should I care?** The page leads with user outcomes, not feature inventory.
-3. **What should I do next?** One primary CTA is visually dominant.
-4. **Why should I trust it?** Proof appears early enough to reduce hesitation.
-5. **Where should my eye go?** The layout has an obvious reading order.
+1. **What is the category idea?** The page has one memorable thesis, not a feature inventory.
+2. **Why now?** The hero opens with the market shift, tension, or newly scarce resource.
+3. **Why should I care?** The product exists because that tension matters.
+4. **What should I do next?** One primary CTA is visually dominant.
+5. **Why should I trust it?** Proof, research, recruiting seriousness, or domain artifacts appear early.
+6. **Where should my eye go?** The layout has an obvious reading order.
 
 ---
 
@@ -39,21 +40,36 @@ The finished page should answer these questions within five seconds:
 
 ### 2.1 Decide before decorating
 
-Before editing CSS, write a one-line design thesis:
+Before editing CSS, write these two lines:
 
 ```markdown
-Design thesis: This page should feel [adjective], because [audience] needs to believe [trust claim] before taking [primary action].
+Category thesis: [sharp category phrase, e.g. "the judgment layer for product feedback"]
+Worldview sequence: [market shift] → [scarce resource] → [why this product exists]
 ```
 
 Then map the page to a sequence:
 
 ```markdown
-Sequence: promise → proof → mechanism → objections → action
+Sequence: worldview → category thesis → domain artifact → proof → action
 ```
 
 If the current page lacks a sequence, fix structure before styling.
 
-### 2.2 Create hierarchy with restraint
+### 2.2 Lead with worldview, not product mechanics
+
+Do not open with dashboards, workflows, or feature bullets. Start with the tension the audience already feels.
+
+Strong copy is short and declarative:
+
+```text
+Creation is cheap. Judgment is scarce.
+The challenge is not generating more. It is knowing what deserves to exist.
+We make subjective quality measurable.
+```
+
+Avoid `10x`, `seamless`, `AI-powered`, `supercharge`, generic productivity claims, and inflated adjectives unless the page proves them.
+
+### 2.3 Create hierarchy with restraint
 
 Use three hierarchy levers first:
 
@@ -61,59 +77,49 @@ Use three hierarchy levers first:
 2. **Spacing:** generous section rhythm, tight grouping inside components.
 3. **Contrast:** one strong CTA color or treatment, muted secondary content.
 
-Avoid using many colors, gradients, font weights, or shadows to compensate for weak structure.
+Avoid using many colors, gradients, font weights, or shadows to compensate for weak structure. Austerity can be a premium signal when the thesis is sharp.
 
-### 2.3 Make the page feel intentional
+### 2.4 Use domain artifacts instead of generic UI
 
-A tasteful UI looks like every repeated decision came from the same system.
+Replace fake dashboards and generic cards with artifacts from the product's judgment domain:
 
-Use:
+- Accepted/rejected examples.
+- Interface states.
+- Visual comparisons.
+- Brand systems.
+- Typography specimens.
+- Product shots.
+- Charts or evidence packs.
+- Research notes, lab entries, hiring briefs, or essays.
 
-- One page max-width system.
-- One radius family.
-- One shadow language.
-- One CTA treatment.
-- One card border/background treatment.
-- One spacing rhythm, preferably based on 4px or 8px increments.
-- Two to three type sizes per section, not a new size for every line.
+Artifacts should make the scope of judgment felt without explaining every feature.
 
-### 2.4 Use motion as a product surface
+### 2.5 Make the visual system embody the thesis
 
-Premium sites like Taste Labs do not add animation as confetti. They use motion to make the product thesis tactile: layered depth, cursor response, scroll choreography, and crisp editorial type.
+If the product is about judgment, the page itself must feel judged, edited, and restrained. Every decorative element should reinforce the category idea. Remove neon blobs, default purple-blue gradients, robots, chatbot visuals, floating sparkles, and checkmark confetti unless they are the product's real domain language.
 
-Use immersive treatment when the brand promise benefits from it:
+### 2.6 Make motion bespoke, not templated
 
-- **WebGL / Three.js:** Use one hero-stage canvas for depth, perspective, product metaphor, or spatial proof. Keep DOM text and CTAs outside the canvas.
-- **Animation:** Use GSAP/Framer/CSS motion for entrance, hover, and scroll states that reinforce reading order. Avoid endless unrelated movement.
-- **Higgsfield MCP:** When available, generate or restyle premium visual assets for hero cards, texture plates, storyboard frames, and before/after creative directions. Commit generated assets only when license and repo policy allow it.
-- **Fallbacks:** Always include static, mobile, and `prefers-reduced-motion` paths. A beautiful page that drops frames is not tasteful.
+Premium motion is a product surface, not confetti. Prefer one or two signature interactions over many generic animations:
 
-See `references/immersive-landing-pages.md` before adding WebGL or generated media.
+- Hover or image trails.
+- Orbiting artifact systems.
+- Pointer-reactive layouts.
+- Scroll-driven editorial reveals.
+- Restrained canvas or WebGL moments.
 
-### 2.5 Upgrade credibility early
+Motion should express the thesis and respect static, mobile, and `prefers-reduced-motion` paths. See `references/immersive-landing-pages.md` before adding WebGL or generated media.
+
+### 2.7 Upgrade credibility early
 
 Add or elevate proof above the first long explanation:
 
-- Customer logos, user count, revenue/time saved, testimonial, case study metric, security/compliance note, founder/team credibility, or recognizable integration.
-- If no proof exists, add a sober proof placeholder only when the product already claims it elsewhere. Do not invent metrics.
+- Customer logos, user count, revenue/time saved, testimonial, case study metric, security/compliance note, founder/team credibility, recognizable integration, research program, hiring seriousness, or transparent product artifacts.
+- If no proof exists, do not invent metrics. Use clarity, polish, explicit limitations, research notes, and strong artifact quality to create credibility.
 
-### 2.6 Improve copy only when it improves clarity
+### 2.8 Keep accessibility intact
 
-Taste includes words. Rewrite vague headings into outcome-led promises.
-
-Bad:
-
-```text
-All-in-one platform for your workflow
-```
-
-Better:
-
-```text
-Turn user feedback into shipped product fixes in one sprint
-```
-
-Keep copy direct. Avoid inflated adjectives like revolutionary, seamless, effortless, next-generation, cutting-edge, robust, or powerful unless backed by evidence.
+Animated typography and decorative artifacts must not pollute the accessibility tree. Add accessible labels where needed, hide purely decorative spans with `aria-hidden="true"`, preserve semantic headings, keep contrast readable, and maintain keyboard focus states.
 
 ---
 
@@ -142,12 +148,17 @@ Use the taste rubric from `references/taste-principles.md`.
 
 Score 1–5:
 
+- Category idea
+- Worldview
 - Hierarchy
 - Clarity
 - Trust
 - Visual rhythm
 - CTA gravity
+- Domain specificity
 - Consistency
+- Motion restraint
+- Accessibility
 - Mobile scanability
 
 Write the top three failures. Do not edit yet.
@@ -156,14 +167,16 @@ Write the top three failures. Do not edit yet.
 
 Make one coherent pass:
 
-1. Establish tokens or reuse existing tokens.
-2. Redesign the hero first.
-3. Move proof above dense explanation.
-4. Convert feature lists into scan-first cards or rows.
-5. Use one visual motif repeatedly.
-6. If the page needs a premium feel, add one immersive layer: WebGL/Three.js hero, kinetic typography, cursor-reactive cards, or Higgsfield-generated art direction.
-7. Remove decorative elements that do not guide attention.
-8. Keep page weight and accessibility in view.
+1. Write the category thesis and worldview sequence.
+2. Establish tokens or reuse existing tokens.
+3. Redesign the hero around the thesis.
+4. Replace generic UI with domain artifacts.
+5. Move proof, research, recruiting, or credibility signals above dense explanation.
+6. Convert feature lists into scan-first decision units.
+7. Use one visual motif repeatedly.
+8. Add one bespoke interaction only if it expresses the thesis.
+9. Remove decorative elements that do not guide attention.
+10. Keep page weight and accessibility in view.
 
 ### Step 4 — Verify visually
 
@@ -175,10 +188,11 @@ npx -y chrome-devtools-axi screenshot /tmp/after.png
 
 The after screenshot must show at least three visible improvements from the baseline:
 
-- The headline is the strongest element.
+- The category thesis is the strongest element.
+- The page starts with worldview before mechanics.
 - The primary CTA is obvious.
-- Content groups are separated by spacing or containers.
-- Trust/proof is visible without hunting.
+- Domain artifacts replace generic SaaS UI.
+- Trust or proof is visible without hunting.
 - The page feels less noisy at thumbnail size.
 
 ### Step 5 — Do not ship until the page wins at thumbnail size
@@ -191,21 +205,22 @@ Open before and after screenshots as thumbnails. If the improved page does not h
 
 Do not:
 
-- Add generic gradients, blobs, glassmorphism, fake dashboards, or stock emojis by default.
+- Add generic gradients, blobs, glassmorphism, fake dashboards, robots, sparkles, or stock emojis by default.
 - Invent customer logos, testimonials, metrics, security claims, or press quotes.
-- Change product facts to make the design easier.
-- Hide real information behind vague marketing copy.
+- Start the hero with product mechanics when a worldview is needed.
+- Hide real information behind vague manifesto copy.
 - Use visual novelty where clarity is missing.
 - Ship without screenshots.
-- Add WebGL, Three.js, video, or AI-generated visuals without a static fallback.
-- Let animation obscure the headline, CTA, or proof.
+- Add WebGL, Three.js, video, or generated visuals without a static fallback.
+- Let animation obscure the headline, CTA, proof, or accessibility tree.
 
 Do:
 
 - Preserve existing brand tokens unless they are demonstrably harming hierarchy.
 - Prefer fewer stronger sections over many weak sections.
 - Make one action primary and all others visibly secondary.
-- Use real product UI, real customer language, or real workflow screenshots when available.
+- Use real product UI, real customer language, real workflow screenshots, or clearly illustrative domain artifacts.
+- Integrate research, lab notes, essays, or recruiting when they strengthen category ownership.
 - Keep accessibility: readable contrast, focus states, semantic headings, tap targets.
 - Pause or simplify animation on mobile, reduced motion, idle tabs, and weak connections.
 
@@ -218,7 +233,10 @@ Before opening a PR:
 - [ ] Baseline screenshot captured.
 - [ ] After screenshot captured at the same viewport.
 - [ ] Taste rubric scores improved.
+- [ ] Category thesis and worldview sequence are explicit.
 - [ ] No fake proof or unsupported claim added.
+- [ ] No default AI aesthetic added by reflex.
 - [ ] No unrelated UI was redesigned.
 - [ ] Mobile still scans correctly, if mobile is in scope.
+- [ ] Decorative animation is hidden from screen readers.
 - [ ] The PR includes screenshots or a link to screenshots.

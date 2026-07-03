@@ -6,288 +6,122 @@
   <title>FeedbackFlow taste pass</title>
   <style>
     :root {
-      --bg: #171715;
-      --panel: #f7f0df;
-      --ink: #f8f5ed;
-      --muted: #a9a49a;
-      --line: rgba(248, 245, 237, .16);
-      --accent: #ff6b2b;
-      --green: #8bf0bd;
-      --shadow: 0 34px 120px rgba(0, 0, 0, .46);
+      --paper: #f4efe5;
+      --ink: #12110f;
+      --muted: #6c665e;
+      --line: #d9d0c1;
+      --dark: #151411;
+      --dark-muted: #aaa39a;
+      --accent: #c64f2b;
+      --green: #2d6f4f;
+      --shadow: 0 28px 80px rgba(22, 17, 10, .14);
     }
 
     * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: radial-gradient(circle at 50% 24%, #292722 0, var(--bg) 42%, #111 100%);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      overflow-x: hidden;
-    }
-
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     a { color: inherit; text-decoration: none; }
-
-    .wrap { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
-
-    header { position: fixed; z-index: 10; top: 0; left: 0; right: 0; padding: 18px 0; backdrop-filter: blur(18px); }
-
-    .nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 32px; }
-
-    .links { display: flex; gap: 30px; color: #f0ece4; font-size: 14px; font-weight: 760; letter-spacing: .02em; }
-
-    .logo { justify-self: center; display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 900; letter-spacing: -.05em; }
-
-    .mark { width: 24px; height: 24px; border-radius: 50%; border: 6px solid #fff; box-shadow: inset 8px 0 0 #777; }
-
-    .navcta { justify-self: end; border: 1px solid rgba(255,255,255,.64); border-radius: 8px; padding: 13px 28px; font-weight: 760; }
-
-    .hero { min-height: 100vh; display: grid; align-items: end; padding: 116px 0 54px; position: relative; }
-
-    .stage { position: absolute; inset: 90px 0 230px; display: grid; place-items: center; pointer-events: none; }
-
-    #hero-canvas { width: 100%; height: 100%; display: block; filter: drop-shadow(0 44px 90px rgba(0,0,0,.55)); }
-
-    .fallback-stack { display: none; position: absolute; width: min(1140px, 92vw); height: 310px; perspective: 1100px; }
-
-    .fallback-card { position: absolute; top: 58px; left: 50%; width: 176px; height: 220px; border-radius: 28px; transform-style: preserve-3d; box-shadow: var(--shadow); }
-
-    .fallback-card:nth-child(1) { transform: translateX(-520px) rotateY(54deg) rotateZ(-7deg); background: linear-gradient(135deg, #ff865f, #111); }
-    .fallback-card:nth-child(2) { transform: translateX(-338px) rotateY(38deg) rotateZ(5deg); background: #f6eee2; }
-    .fallback-card:nth-child(3) { transform: translateX(-156px) rotateY(18deg) rotateZ(-2deg); background: linear-gradient(135deg, #8cc7ff, #101010); }
-    .fallback-card:nth-child(4) { transform: translateX(-10px) scale(1.25); background: radial-gradient(circle, #fff6ac 0, #4fd2ff 36%, #201348 68%); }
-    .fallback-card:nth-child(5) { transform: translateX(174px) rotateY(-20deg) rotateZ(8deg); background: linear-gradient(135deg, #f20, #1475ff); }
-    .fallback-card:nth-child(6) { transform: translateX(358px) rotateY(-42deg) rotateZ(-4deg); background: #f8f3e7; }
-    .fallback-card:nth-child(7) { transform: translateX(540px) rotateY(-55deg); background: linear-gradient(135deg, #173a27, #fff2dd); }
-
-    .hero-copy { position: relative; z-index: 2; text-align: center; max-width: 720px; margin: 0 auto; }
-
-    .eyebrow { color: #99938b; font-size: 13px; letter-spacing: .18em; margin-bottom: 10px; }
-
-    h1 { margin: 0; font-size: clamp(42px, 6vw, 80px); line-height: .92; letter-spacing: -.075em; }
-
-    .hero-copy p { margin: 20px auto 0; max-width: 620px; color: var(--muted); font-size: 20px; line-height: 1.55; }
-
-    .actions { margin-top: 28px; display: flex; align-items: center; justify-content: center; gap: 12px; }
-
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; font-weight: 800; letter-spacing: .03em; }
-
-    .btn.primary { background: #fff; color: #151515; }
-
-    .btn .arrow { margin-left: 10px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid currentColor; display: grid; place-items: center; }
-
-    .proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 40px 0 92px; }
-
-    .proof-card { background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 26px; padding: 24px; min-height: 156px; box-shadow: 0 22px 90px rgba(0,0,0,.18); }
-
-    .proof-card strong { display: block; font-size: 38px; letter-spacing: -.05em; }
-
-    .proof-card span { color: var(--muted); line-height: 1.5; }
-
-    .section { padding: 86px 0; background: #f5efe3; color: #15130f; }
-
-    .section h2 { max-width: 760px; margin: 0; font-size: clamp(38px, 5vw, 72px); line-height: .95; letter-spacing: -.07em; }
-
-    .section p { color: #655f55; font-size: 19px; line-height: 1.55; }
-
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
-
-    .card { background: #fffaf0; border: 1px solid #e1d5bf; border-radius: 30px; padding: 28px; min-height: 250px; box-shadow: 0 26px 70px rgba(34, 24, 10, .08); }
-
-    .num { color: var(--accent); font-weight: 900; font-size: 13px; letter-spacing: .16em; }
-
-    .card h3 { margin: 28px 0 10px; font-size: 27px; letter-spacing: -.04em; }
-
-    @media (prefers-reduced-motion: reduce), (max-width: 760px) {
-      #hero-canvas { display: none; }
-      .fallback-stack { display: block; transform: scale(.82); }
-      header { position: static; }
-      .nav { grid-template-columns: 1fr; text-align: center; }
-      .links, .navcta { justify-self: center; flex-wrap: wrap; }
-      .proof, .grid { grid-template-columns: 1fr; }
-      .stage { inset: 120px 0 310px; }
-      .hero { min-height: 980px; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+    header { border-bottom: 1px solid var(--line); background: rgba(244, 239, 229, .9); backdrop-filter: blur(16px); position: sticky; top: 0; z-index: 5; }
+    .nav { height: 72px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
+    .links { display: flex; gap: 26px; color: var(--muted); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+    .logo { justify-self: center; font-weight: 900; font-size: 22px; letter-spacing: -.04em; }
+    .navcta { justify-self: end; border: 1px solid var(--ink); border-radius: 999px; padding: 11px 18px; font-weight: 800; font-size: 14px; }
+    .hero { padding: 96px 0 70px; }
+    .hero-grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: 54px; align-items: end; }
+    .eyebrow { color: var(--accent); font-size: 13px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 18px 0 0; max-width: 720px; font-size: clamp(54px, 8vw, 112px); line-height: .88; letter-spacing: -.085em; }
+    .lead { margin: 28px 0 0; color: var(--muted); font-size: 22px; line-height: 1.45; max-width: 600px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 0 20px; font-weight: 900; border: 1px solid var(--ink); }
+    .primary { background: var(--ink); color: var(--paper); }
+    .artifact-stage { min-height: 590px; position: relative; perspective: 1100px; }
+    .artifact { position: absolute; border: 1px solid var(--line); background: #fffaf1; box-shadow: var(--shadow); }
+    .artifact strong { display: block; font-size: 12px; letter-spacing: .12em; color: var(--accent); text-transform: uppercase; }
+    .artifact p { margin: 12px 0 0; color: var(--muted); line-height: 1.45; }
+    .memo { width: 370px; min-height: 430px; right: 16%; top: 26px; padding: 28px; border-radius: 30px; transform: rotate(-3deg); }
+    .queue { width: 290px; left: 4%; top: 108px; padding: 22px; border-radius: 26px; transform: rotateY(14deg) rotateZ(4deg); }
+    .verdict { width: 310px; right: 0; bottom: 42px; padding: 22px; border-radius: 24px; background: var(--dark); color: var(--paper); border-color: #38342c; transform: rotateY(-13deg) rotateZ(3deg); }
+    .line { height: 10px; border-radius: 99px; background: #e2d6c4; margin: 14px 0; }
+    .line.short { width: 64%; }
+    .decision { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .stamp { border-radius: 999px; border: 1px solid currentColor; padding: 7px 10px; color: var(--green); font-size: 12px; font-weight: 900; letter-spacing: .1em; }
+    .verdict .stamp { color: #9be1b2; }
+    .proof { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .proof > div { padding: 26px 28px; border-right: 1px solid var(--line); }
+    .proof > div:last-child { border-right: 0; }
+    .proof strong { display: block; font-size: 18px; letter-spacing: -.02em; }
+    .proof span { display: block; margin-top: 8px; color: var(--muted); line-height: 1.45; }
+    .manifesto { padding: 92px 0; background: var(--dark); color: var(--paper); }
+    .manifesto h2 { margin: 0; max-width: 900px; font-size: clamp(42px, 6vw, 86px); line-height: .92; letter-spacing: -.075em; }
+    .manifesto p { max-width: 660px; color: var(--dark-muted); font-size: 21px; line-height: 1.5; }
+    .system { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 44px; background: #3b362e; border: 1px solid #3b362e; }
+    .cell { min-height: 250px; padding: 26px; background: #1d1b17; }
+    .cell h3 { margin: 48px 0 12px; font-size: 29px; letter-spacing: -.05em; }
+    .cell p { margin: 0; font-size: 17px; }
+    .research { padding: 82px 0; display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; }
+    .research h2 { margin: 0; font-size: clamp(36px, 4vw, 58px); line-height: .96; letter-spacing: -.06em; }
+    .notes { display: grid; gap: 14px; }
+    .note { padding: 22px; border: 1px solid var(--line); border-radius: 24px; background: #fffaf1; }
+    .note strong { display: block; margin-bottom: 8px; }
+    @media (max-width: 820px) {
+      .nav, .hero-grid, .research { grid-template-columns: 1fr; }
+      .links, .navcta, .logo { justify-self: center; }
+      .hero { padding-top: 56px; }
+      .artifact-stage { min-height: 720px; }
+      .memo, .queue, .verdict { left: 0; right: auto; width: min(100%, 360px); transform: none; }
+      .memo { top: 0; } .queue { top: 370px; } .verdict { top: 535px; bottom: auto; }
+      .proof, .system { grid-template-columns: 1fr; }
+      .proof > div { border-right: 0; border-bottom: 1px solid var(--line); }
     }
   </style>
-  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
   <header>
     <div class="wrap nav">
-      <nav class="links"><a>Product</a><a>Proof</a><a>Pricing</a></nav>
-      <div class="logo"><span class="mark"></span>FeedbackFlow</div>
-      <a class="navcta">Book demo</a>
+      <nav class="links"><a>Thesis</a><a>Research</a><a>Careers</a></nav>
+      <div class="logo">FeedbackFlow</div>
+      <a class="navcta">Request access</a>
     </div>
   </header>
   <main>
     <section class="hero wrap">
-      <div class="stage" aria-hidden="true">
-        <canvas id="hero-canvas"></canvas>
-        <div class="fallback-stack">
-          <i class="fallback-card"></i><i class="fallback-card"></i><i class="fallback-card"></i><i class="fallback-card"></i><i class="fallback-card"></i><i class="fallback-card"></i><i class="fallback-card"></i>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">The judgment layer for product feedback</div>
+          <h1>Feedback is abundant. Judgment is scarce.</h1>
+          <p class="lead">Every team can collect more requests. The hard part is knowing which pain deserves product time. FeedbackFlow turns subjective user signal into decision infrastructure.</p>
+          <div class="actions"><a class="btn primary">Request access</a><a class="btn">Read the thesis</a></div>
         </div>
-      </div>
-      <div class="hero-copy">
-        <div class="eyebrow">&lt;.00 SIGNAL .&gt;</div>
-        <h1>Turn messy feedback into the next product move.</h1>
-        <p>FeedbackFlow clusters real user context into roadmap-ready opportunities, so product teams stop debating anecdotes and start shipping the fix with the strongest signal.</p>
-        <div class="actions">
-          <a class="btn primary">Start triaging feedback <span class="arrow">↗</span></a>
-          <a class="btn">See the 3-minute flow</a>
+        <div class="artifact-stage" aria-label="Editorial collage of product feedback judgment artifacts">
+          <article class="artifact queue"><strong>Unjudged queue</strong><div class="line"></div><div class="line short"></div><p>245 notes, calls, and recordings are noise until the evidence is compared.</p></article>
+          <article class="artifact memo"><strong>Opportunity memo</strong><h2>Checkout trust breaks at the same moment for three segments.</h2><div class="decision"><span class="stamp">ACCEPT</span><p>Repeated user pain, clear revenue path, small implementation surface.</p></div><div class="decision"><span class="stamp" style="color:#9f513d">REJECT</span><p>Vocal request, weak evidence, no shared pattern across accounts.</p></div></article>
+          <article class="artifact verdict"><strong>Decision artifact</strong><p>Problem, evidence, counter-signal, owner, acceptance criteria.</p><div class="decision"><span class="stamp">SHIP</span><p>Ready for an agent or engineer to execute.</p></div></article>
         </div>
       </div>
     </section>
-    <section class="wrap proof">
-      <div class="proof-card"><strong>42%</strong><span>faster triage cycles once feedback is clustered by user pain.</span></div>
-      <div class="proof-card"><strong>2.4k</strong><span>feedback items organized into visible product opportunities.</span></div>
-      <div class="proof-card"><strong>18</strong><span>product teams using proof packs before prioritization meetings.</span></div>
+    <section class="wrap proof" aria-label="Taste improvements over the baseline">
+      <div><strong>One category idea</strong><span>Replaces feature sprawl with “the judgment layer for product feedback.”</span></div>
+      <div><strong>Worldview first</strong><span>Opens with the market tension before describing product mechanics.</span></div>
+      <div><strong>Domain artifacts</strong><span>Uses accepted and rejected product decisions instead of a generic dashboard.</span></div>
     </section>
-    <section class="section">
+    <section class="manifesto">
       <div class="wrap">
-        <h2>A calmer feedback-to-roadmap loop with proof in the frame.</h2>
-        <p>Each screen has one job: capture the signal, reveal the pattern, and turn the pattern into a decision an agent or engineer can execute.</p>
-        <div class="grid">
-          <div class="card"><div class="num">01</div><h3>Capture context</h3><p>Collect feedback with page context, annotations, session details, and plain-language notes.</p></div>
-          <div class="card"><div class="num">02</div><h3>Decode pain</h3><p>Group repeats into opportunities so the team sees user problems, not a pile of comments.</p></div>
-          <div class="card"><div class="num">03</div><h3>Ship the fix</h3><p>Generate a focused brief with evidence, priority, and acceptance criteria.</p></div>
+        <h2>The challenge is not generating more. It is knowing what deserves to exist.</h2>
+        <p>FeedbackFlow exists because product judgment is becoming infrastructure. Teams need a shared way to see evidence, reject weak signal, and commit to the work that improves product-market fit.</p>
+        <div class="system">
+          <article class="cell"><span class="eyebrow">01</span><h3>Capture the context.</h3><p>Keep the page, session, annotation, and user language attached to the request.</p></article>
+          <article class="cell"><span class="eyebrow">02</span><h3>Judge the signal.</h3><p>Compare patterns, counter-evidence, urgency, and product surface area.</p></article>
+          <article class="cell"><span class="eyebrow">03</span><h3>Route the decision.</h3><p>Turn the judgment into a brief an agent, engineer, or founder can act on.</p></article>
         </div>
+      </div>
+    </section>
+    <section class="wrap research">
+      <h2>Research and recruiting are part of the product surface.</h2>
+      <div class="notes">
+        <article class="note"><strong>Lab notes</strong>Short essays on measuring subjective quality, turning customer pain into durable product bets, and when to reject popular requests.</article>
+        <article class="note"><strong>Hiring signal</strong>We want designers and engineers who can make judgment visible without making the product loud.</article>
       </div>
     </section>
   </main>
-  <script type="module">
-    import * as THREE from 'three';
-
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const canvas = document.querySelector('#hero-canvas');
-    const stage = document.querySelector('.stage');
-
-    const roundRect = (ctx, x, y, w, h, r) => {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-    };
-
-    const makeTexture = (theme, index) => {
-      const c = document.createElement('canvas');
-      c.width = 512;
-      c.height = 640;
-      const x = c.getContext('2d');
-      x.clearRect(0, 0, c.width, c.height);
-      roundRect(x, 34, 28, 444, 584, 48);
-      x.fillStyle = theme.bg;
-      x.fill();
-      x.save();
-      roundRect(x, 34, 28, 444, 584, 48);
-      x.clip();
-      x.fillStyle = theme.band;
-      x.fillRect(34, 470, 444, 142);
-      x.fillStyle = theme.accent;
-      x.fillRect(64 + index * 9, 60, 46, 520);
-      x.strokeStyle = theme.line;
-      x.lineWidth = 3;
-      for (let i = 0; i < 8; i++) x.strokeRect(150, 90 + i * 46, 238 - i * 12, 16);
-      x.fillStyle = theme.text;
-      x.font = '700 32px Inter, sans-serif';
-      x.fillText(theme.label, 154, 420);
-      x.font = '500 18px Inter, sans-serif';
-      x.fillText('signal layer', 154, 454);
-      x.restore();
-      const texture = new THREE.CanvasTexture(c);
-      texture.colorSpace = THREE.SRGBColorSpace;
-      return texture;
-    };
-
-    const makeCoreTexture = () => {
-      const c = document.createElement('canvas');
-      c.width = 640;
-      c.height = 640;
-      const x = c.getContext('2d');
-      const glow = x.createRadialGradient(320, 320, 10, 320, 320, 290);
-      glow.addColorStop(0, '#fff9b7');
-      glow.addColorStop(.25, '#70f2cf');
-      glow.addColorStop(.52, '#3d8dff');
-      glow.addColorStop(.82, '#201246');
-      glow.addColorStop(1, 'rgba(255,255,255,0)');
-      x.fillStyle = glow;
-      x.fillRect(0, 0, 640, 640);
-      x.strokeStyle = 'rgba(255,255,255,.75)';
-      x.lineWidth = 10;
-      roundRect(x, 118, 118, 404, 404, 86);
-      x.stroke();
-      const texture = new THREE.CanvasTexture(c);
-      texture.colorSpace = THREE.SRGBColorSpace;
-      return texture;
-    };
-
-    if (!reduceMotion && canvas && stage) {
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(36, 1, .1, 100);
-      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      const group = new THREE.Group();
-      const clock = new THREE.Clock();
-      const pointer = new THREE.Vector2();
-      const themes = [
-        { bg: '#ff7750', band: '#f5dfcf', accent: '#ffffff', line: 'rgba(0,0,0,.18)', text: '#111111', label: 'capture' },
-        { bg: '#0f0f10', band: '#fdf4df', accent: '#ffd400', line: 'rgba(255,255,255,.24)', text: '#ffffff', label: 'context' },
-        { bg: '#f6efe2', band: '#101010', accent: '#0a0a0a', line: 'rgba(0,0,0,.14)', text: '#111111', label: 'cluster' },
-        { bg: '#7ebeff', band: '#d7ecff', accent: '#0b4cff', line: 'rgba(0,0,0,.2)', text: '#0b1728', label: 'signal' },
-        { bg: '#ff2148', band: '#176cff', accent: '#f8f1e4', line: 'rgba(255,255,255,.3)', text: '#ffffff', label: 'decide' },
-        { bg: '#f9f4e8', band: '#e7ded0', accent: '#111111', line: 'rgba(0,0,0,.18)', text: '#111111', label: 'brief' },
-        { bg: '#103b29', band: '#f2ddc5', accent: '#ff6b2b', line: 'rgba(255,255,255,.2)', text: '#ffffff', label: 'ship' }
-      ];
-
-      camera.position.set(0, 0, 8.2);
-      scene.add(group);
-      scene.add(new THREE.AmbientLight(0xffffff, 1.5));
-
-      themes.forEach((theme, index) => {
-        const material = new THREE.MeshBasicMaterial({ map: makeTexture(theme, index), transparent: true, side: THREE.DoubleSide });
-        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.12, 1.42, 1, 1), material);
-        const offset = index - 3;
-        mesh.position.set(offset * .78, Math.sin(index * .9) * .11, -Math.abs(offset) * .34);
-        mesh.rotation.y = -offset * .42;
-        mesh.rotation.z = offset * .035;
-        mesh.userData.baseY = mesh.position.y;
-        group.add(mesh);
-      });
-
-      const core = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeCoreTexture(), transparent: true }));
-      core.scale.set(2.35, 2.35, 1);
-      core.position.z = .24;
-      group.add(core);
-
-      const resize = () => {
-        const rect = stage.getBoundingClientRect();
-        renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
-        renderer.setSize(rect.width, rect.height, false);
-        camera.aspect = rect.width / rect.height;
-        camera.updateProjectionMatrix();
-      };
-
-      const render = () => {
-        const t = clock.getElapsedTime();
-        group.rotation.y += (pointer.x * .16 - group.rotation.y) * .035;
-        group.rotation.x += (-pointer.y * .075 - group.rotation.x) * .035;
-        group.children.forEach((child, index) => {
-          child.position.y = (child.userData.baseY || 0) + Math.sin(t * .6 + index) * .026;
-        });
-        core.material.opacity = .88 + Math.sin(t * 1.1) * .08;
-        renderer.render(scene, camera);
-      };
-
-      addEventListener('resize', resize);
-      addEventListener('pointermove', event => {
-        pointer.x = (event.clientX / innerWidth - .5) * 2;
-        pointer.y = (event.clientY / innerHeight - .5) * 2;
-      });
-      resize();
-      renderer.setAnimationLoop(render);
-      document.addEventListener('visibilitychange', () => renderer.setAnimationLoop(document.hidden ? null : render));
-    }
-  </script>
 </body>
 </html>

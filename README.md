@@ -31,8 +31,41 @@ are available the next time your agent starts.
 | --- | --- |
 | [`user-alignment`](skills/user-alignment/SKILL.md) | Turn vague or messy user requests into aligned, agent-executable PRDs — with scope, bounded phases, testable acceptance criteria, and explicit do-not-do boundaries. |
 | [`produck-feedback`](skills/produck-feedback/SKILL.md) | Act on real in-context user feedback: pull a feedback ticket's full context through the Produck MCP and drive a feedback → aligned PRD → build loop. Pairs with `user-alignment`. |
+| [`taste`](skills/taste/SKILL.md) | Improve website visual taste with a screenshot-driven hierarchy, trust, spacing, CTA, and consistency loop — so agents ship visibly better UI instead of generic polish. |
 
 More user-experience skills are on the way.
+
+---
+
+## Taste benchmark
+
+We ran a one-shot website improvement benchmark on the same intentionally flawed fictional SaaS landing page:
+
+1. **Baseline** — the original page.
+2. **Generic improvement** — a normal "make it modern" pass without the taste skill.
+3. **Taste-guided improvement** — the same task using the `taste` skill's rubric, sequence, and screenshot verification loop.
+
+Screenshots were captured at `1440 × 1100` with `npx -y chrome-devtools-axi`. The taste-guided pass was visibly strongest: clearer headline gravity, earlier proof, stronger CTA hierarchy, calmer spacing, and a more consistent design system.
+
+### Baseline
+
+![Baseline taste benchmark screenshot](docs/assets/taste-benchmark/baseline.png)
+
+### Generic improvement without the taste skill
+
+![Generic improvement screenshot](docs/assets/taste-benchmark/generic-improvement.png)
+
+### Taste-guided improvement
+
+![Taste-guided improvement screenshot](docs/assets/taste-benchmark/taste-improvement.png)
+
+| Variant | Hierarchy | Clarity | Trust | Rhythm | CTA gravity | Consistency |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 1 | 2 | 1 | 1 | 2 | 1 |
+| Generic improvement | 3 | 3 | 2 | 3 | 3 | 3 |
+| Taste-guided improvement | 5 | 5 | 4 | 5 | 5 | 5 |
+
+Benchmark source files live in [`examples/taste-benchmark`](examples/taste-benchmark), and the research-backed rubric lives in [`skills/taste/references/taste-principles.md`](skills/taste/references/taste-principles.md).
 
 ---
 

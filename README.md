@@ -31,8 +31,31 @@ are available the next time your agent starts.
 | --- | --- |
 | [`user-alignment`](skills/user-alignment/SKILL.md) | Turn vague or messy user requests into aligned, agent-executable PRDs — with scope, bounded phases, testable acceptance criteria, and explicit do-not-do boundaries. |
 | [`produck-feedback`](skills/produck-feedback/SKILL.md) | Act on real in-context user feedback: pull a feedback ticket's full context through the Produck MCP and drive a feedback → aligned PRD → build loop. Pairs with `user-alignment`. |
+| [`taste`](skills/taste/SKILL.md) | Improve website visual taste with a screenshot-driven hierarchy, trust, spacing, CTA, and consistency loop — so agents ship visibly better UI instead of generic polish. |
 
 More user-experience skills are on the way.
+
+---
+
+## Taste benchmark
+
+We ran a one-shot website improvement benchmark on the same intentionally flawed fictional SaaS landing page:
+
+1. **Baseline** — feature-led platform copy, generic dashboard UI, weak proof, and noisy hierarchy.
+2. **Taste-guided improvement** — the same page rebuilt with the `taste` skill's category thesis, worldview sequence, domain artifacts, rubric, and screenshot verification loop.
+
+Screenshots were captured at `1440 × 1100` with `npx -y chrome-devtools-axi` and combined into one before/after asset so the improvement is reviewable at a glance.
+
+![Taste benchmark before and after comparison](docs/assets/taste-benchmark/improvement-from-baseline.png)
+
+| Variant | Category idea | Worldview | Hierarchy | Clarity | Trust | Rhythm | CTA gravity | Domain specificity | Consistency |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 1 | 1 | 1 | 2 | 1 | 1 | 2 | 1 | 1 |
+| Taste-guided improvement | 5 | 5 | 5 | 5 | 4 | 5 | 5 | 5 | 5 |
+
+The taste-guided pass is built around one category idea — **the judgment layer for product feedback** — and opens with the worldview that feedback is abundant while judgment is scarce. It replaces fake dashboard polish with domain artifacts: opportunity memos, accepted/rejected evidence, and decision briefs.
+
+Benchmark source files live in [`examples/taste-benchmark`](examples/taste-benchmark), the category-first rubric lives in [`skills/taste/references/taste-principles.md`](skills/taste/references/taste-principles.md), and the bespoke interaction guidance lives in [`skills/taste/references/immersive-landing-pages.md`](skills/taste/references/immersive-landing-pages.md).
 
 ---
 

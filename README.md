@@ -31,8 +31,25 @@ are available the next time your agent starts.
 | --- | --- |
 | [`user-alignment`](skills/user-alignment/SKILL.md) | Turn vague or messy user requests into aligned, agent-executable PRDs — with scope, bounded phases, testable acceptance criteria, and explicit do-not-do boundaries. |
 | [`produck-feedback`](skills/produck-feedback/SKILL.md) | Act on real in-context user feedback: pull a feedback ticket's full context through the Produck MCP and drive a feedback → aligned PRD → build loop. Pairs with `user-alignment`. |
+| [`site-audit`](skills/site-audit/SKILL.md) | Audit any website (or a batch) for real bugs, UI/design issues, and copy errors: one cost-efficient browser agent per site, every claim verified in screenshots, compiled into a feedback map with exact on-page locations and ready-to-say feedback lines. Runs first; pairs with `produck-annotate`. |
+| [`produck-annotate`](skills/produck-annotate/SKILL.md) | Turn known findings into a Produck-extension annotation walkthrough: reproduce each issue live, pin the exact element to circle, the numbered steps to trigger it, and the ready-to-type feedback line. Runs after `site-audit` (or on your own findings list). |
 
 More user-experience skills are on the way.
+
+### How `site-audit` and `produck-annotate` work together
+
+They are two halves of one giving-great-feedback loop:
+
+1. **`site-audit` discovers.** Point it at one or more URLs and it fans out one browser agent per
+   site, producing 5–15 verified findings each — bugs, design issues, copy errors — every one
+   located by quoted on-page text and phrased as a feedback line.
+2. **`produck-annotate` operationalizes.** Feed it that findings list (or your own notes) and it
+   re-confirms each issue live, then hands you a page-by-page walkthrough for the Produck Chrome
+   extension: which element to circle, the numbered steps to reproduce the issue, and the exact
+   feedback text to type. Findings that no longer reproduce are flagged, never silently dropped.
+
+Feedback recorded through the extension becomes Produck tickets — which the `produck-feedback`
+skill can then pull through the MCP to drive the fix. Discover → annotate → ship.
 
 ---
 

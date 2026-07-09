@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <!-- HyperFrames seeks a paused GSAP timeline frame-by-frame. GSAP from CDN: -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/MotionPathPlugin.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    /* ---- BRAND TOKENS — re-skin these six lines and it's your product (docs/BRANDING.md) ---- */
+    :root {
+      --canvas:#FFFFFF; --panel:#F5F1E8; --ink:#0E0E0E; --muted:#6B6B6B;
+      --accent:#FF7A1A; --accent-2:#E85D00;
+      --ok:#1FA463; --dark:#10131C;
+      --shadow:0 6px 0 var(--ink); --border:2.5px solid var(--ink);
+      --font-display:'Plus Jakarta Sans',system-ui,sans-serif;
+      --font-body:'Inter',system-ui,sans-serif;
+      --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    }
+    html,body { width:1920px; height:1080px; overflow:hidden; background:var(--canvas); font-family:var(--font-display); }
+    #bg { position:absolute; inset:0; z-index:0; background:var(--canvas);
+      background-image:radial-gradient(rgba(14,14,14,.10) 1.6px, transparent 1.6px); background-size:34px 34px; }
+    #stage { position:absolute; inset:0; z-index:5; transform-origin:50% 48%; will-change:transform; }
+    .scene { position:absolute; inset:0; opacity:0; }
+
+    /* ---- INTRO ---- */
+    #intro { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:34px; }
+    .mark { width:132px; height:132px; border-radius:30px; background:var(--accent); border:var(--border);
+      box-shadow:var(--shadow); display:grid; place-items:center; }
+    .mark span { font-family:var(--font-display); font-weight:800; font-size:80px; color:#fff; }
+    .wordmark { font-weight:800; font-size:66px; letter-spacing:-.02em; color:var(--ink); }
+    .wordmark .ch { display:inline-block; }
+    .tagline { font-family:var(--font-mono); font-weight:500; font-size:26px; letter-spacing:.12em;
+      text-transform:uppercase; color:var(--muted); text-align:center; }
+
+    /* ---- FLOOD ---- */
+    .fbb { position:absolute; left:0; top:0; display:flex; align-items:center; gap:15px; background:var(--canvas);
+      border:var(--border); border-radius:16px; padding:13px 22px; box-shadow:var(--shadow); will-change:transform; }
+    .fbb.hot { border-color:var(--accent); box-shadow:0 6px 0 var(--accent); }
+    .ident { width:52px; height:52px; border-radius:50%; overflow:hidden; border:var(--border); flex:none;
+      display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:repeat(5,1fr); background:#ece7db; }
+    .ident i { display:block; }
+    .fbb .nm { font-family:var(--font-mono); font-weight:500; font-size:15px; color:var(--ink); }
+    .fbb .cred { font-family:var(--font-mono); font-weight:700; font-size:12px; padding:2px 8px; border-radius:999px;
+      border:1.5px solid var(--accent); color:var(--accent-2); background:#FFF1E4; margin-top:4px; display:inline-block; }
+    #cursor { position:absolute; left:960px; top:540px; width:44px; height:54px; z-index:30; opacity:0;
+      filter:drop-shadow(0 2px 0 rgba(14,14,14,.4)); }
+
+    /* ---- SURFACE (product window + camera push + count-up) ---- */
+    #surface { display:grid; place-items:center; }
+    .win { width:1120px; height:640px; background:var(--panel); border:var(--border); border-radius:18px; overflow:hidden;
+      box-shadow:0 14px 0 var(--ink); transform-origin:center; }
+    .titlebar { height:52px; display:flex; align-items:center; gap:10px; padding:0 20px; background:var(--canvas); border-bottom:var(--border); }
+    .dot { width:15px; height:15px; border-radius:50%; border:2px solid var(--ink); }
+    .titlebar .t { margin-left:12px; font-family:var(--font-mono); font-size:16px; color:var(--muted); }
+    .winbody { padding:40px 48px; display:flex; flex-direction:column; gap:24px; }
+    .hubwrap { display:flex; align-items:center; gap:40px; }
+    .hub { width:150px; height:150px; border-radius:24px; background:var(--accent); border:var(--border); box-shadow:var(--shadow);
+      display:grid; place-items:center; }
+    .hub b { font-family:var(--font-display); font-weight:800; font-size:64px; color:#fff; }
+    .hublabel { font-family:var(--font-mono); font-size:19px; color:var(--muted); }
+    .hublabel b { color:var(--ink); font-size:30px; display:block; font-family:var(--font-display); }
+    .srcrow { display:flex; gap:14px; flex-wrap:wrap; }
+    .src { font-family:var(--font-mono); font-size:15px; padding:9px 15px; border:var(--border); border-radius:10px;
+      background:var(--canvas); box-shadow:0 4px 0 var(--ink); opacity:0; }
+    .confirm { display:flex; align-items:center; gap:10px; font-family:var(--font-mono); font-weight:700; font-size:19px; color:var(--ok); opacity:0; }
+    .confirm .ck { width:26px; height:26px; border-radius:7px; background:var(--ok); color:#fff; display:grid; place-items:center; }
+
+    /* ---- ENDCARD ---- */
+    #endcard { background:var(--dark); display:grid; place-items:center; }
+    #endcard::before { content:""; position:absolute; inset:0;
+      background:radial-gradient(60% 60% at 50% 42%, rgba(255,122,26,.28), transparent); }
+    .card { position:relative; text-align:center; }
+    .card .kicker { font-family:var(--font-mono); font-size:22px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:20px; }
+    .card .line { font-family:var(--font-display); font-weight:800; font-size:76px; color:#fff; line-height:1.05; }
+    .card .line em { color:var(--accent); font-style:normal; }
+    #flash { position:absolute; inset:0; background:#fff; opacity:0; z-index:60; pointer-events:none; }
+    #disc { position:absolute; left:50%; top:42%; width:200px; height:200px; margin:-100px; border-radius:50%; background:var(--accent); opacity:0; z-index:55; }
+    #shock { position:absolute; left:50%; top:42%; width:200px; height:200px; margin:-100px; border-radius:50%; border:40px solid var(--accent); opacity:0; z-index:55; }
+    #shards { position:absolute; left:50%; top:42%; z-index:56; }
+    #shards i { position:absolute; width:18px; height:18px; background:var(--accent); border-radius:3px; opacity:0; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="11.5" data-width="1920" data-height="1080"
+       style="position:relative; width:1920px; height:1080px; overflow:hidden;">
+    <div id="bg" class="clip" data-start="0" data-duration="11.5" data-track-index="0"></div>
+    <div id="stage" class="clip" data-start="0" data-duration="11.5" data-track-index="1" data-layout-allow-overflow="">
+
+      <!-- SCENE 1: intro -->
+      <div id="intro" class="scene">
+        <div class="mark"><span>▲</span></div>
+        <div class="wordmark" id="wordmark">YOURPRODUCT</div>
+        <div class="tagline" id="tagline">the demo template</div>
+      </div>
+
+      <!-- SCENE 2: flood (placeholder: a wave of items — users, messages, signups, data points) -->
+      <div id="flood" class="scene"></div>
+      <svg id="cursor" viewBox="0 0 24 30"><path d="M2 2 L2 22 L8 17 L12 26 L15 24 L11 15 L20 15 Z" fill="#fff" stroke="#0E0E0E" stroke-width="2"/></svg>
+
+      <!-- SCENE 3: product surface -->
+      <div id="surface" class="scene">
+        <div class="win" id="win">
+          <div class="titlebar"><div class="dot" style="background:#FF5F57"></div><div class="dot" style="background:#FEBC2E"></div><div class="dot" style="background:#28C840"></div><div class="t">yourproduct.app</div></div>
+          <div class="winbody">
+            <div class="hubwrap">
+              <div class="hub" id="hub"><b id="count">0</b></div>
+              <div class="hublabel">sources connected<b id="scorelabel">0 synced</b></div>
+            </div>
+            <div class="srcrow" id="srcrow"></div>
+            <div class="confirm" id="confirm"><div class="ck">✓</div> everything in one place</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 4: explosion endcard -->
+      <div id="endcard" class="scene">
+        <div id="disc"></div><div id="shock"></div><div id="shards"></div>
+        <div class="card">
+          <div class="kicker" id="kicker">your product, in motion</div>
+          <div class="line">Ship what your <em>users</em> actually asked for.</div>
+        </div>
+      </div>
+      <div id="flash"></div>
+
+    </div>
+  </div>
+
+  <script>
+    gsap.registerPlugin(MotionPathPlugin);
+    gsap.defaults({ ease:"power3.out", duration:0.6 });
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused:true });
+
+    // seeded PRNG — never Math.random() in a frame-seeked render
+    let _s = 20260701;
+    const mul = () => (_s = (_s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+    const rnd = (a,b) => a + mul()*(b-a);
+    const clamp = (v,lo,hi) => Math.max(lo, Math.min(hi, v));
+    const $ = s => document.querySelector(s);
+    const W = 1920, H = 1080, CX = 960, CY = 540;
+
+    // scene anchor times (move one, everything after shifts)
+    const S_INTRO = 0, S_FLOOD = 2.5, S_SURF = 4.5, S_END = 8.7, DUR = 11.5;
+
+    // ---------- SCENE 1: intro ----------
+    tl.set("#intro", { opacity:1 }, S_INTRO);
+    // typewriter wordmark (per-char spans), flip last char to accent
+    const wm = $("#wordmark"); const txt = wm.textContent;
+    wm.innerHTML = [...txt].map(c => `<span class="ch">${c}</span>`).join("");
+    tl.from("#intro .mark", { scale:0, rotation:-20, opacity:0, ease:"back.out(2)", duration:0.5 }, S_INTRO+0.15);
+    tl.from("#wordmark .ch", { opacity:0, y:20, duration:0.02, stagger:0.045 }, S_INTRO+0.5);
+    tl.to("#wordmark .ch:last-child", { color:"var(--accent)", duration:0.3 }, S_INTRO+1.1);
+    tl.from("#tagline", { opacity:0, y:24, filter:"blur(8px)", duration:0.6 }, S_INTRO+1.2);
+    tl.to("#intro", { scale:1.1, filter:"blur(12px)", opacity:0, duration:0.5 }, S_FLOOD-0.4); // blur-out handoff
+
+    // ---------- SCENE 2: flood (placeholder items — swap for whatever your product takes in) ----------
+    const flood = $("#flood");
+    const NAMES = ["ash_dev","priya.k","marco","lin92","dev_sam","noor","kai","yuki","tom_b","rosa","wen","ivo"];
+    const CREDS = { 2:"Top 1%", 5:"$200/mo", 9:"Team" };
+    function identicon(seed){
+      let s = (seed*2654435761)>>>0; const nx = () => (s=(s*1103515245+12345)>>>0)/4294967296;
+      const hue = Math.floor(nx()*360); let html="";
+      const grid = Array.from({length:25}, ()=>0);
+      for (let y=0;y<5;y++) for (let x=0;x<3;x++){ if (nx()>0.5){ grid[y*5+x]=1; grid[y*5+(4-x)]=1; } }
+      for (let k=0;k<25;k++) html += `<i style="background:${grid[k]?`hsl(${hue},58%,55%)`:"transparent"}"></i>`;
+      return html;
+    }
+    const bubbles = [];
+    NAMES.forEach((nm,i)=>{
+      const b = document.createElement("div"); b.className = "fbb" + (CREDS[i] ? " hot":"");
+      b.innerHTML = `<div class="ident">${identicon(i+3)}</div><div><div class="nm">@${nm}</div>${CREDS[i]?`<span class="cred">${CREDS[i]}</span>`:""}</div>`;
+      flood.appendChild(b); bubbles.push(b);
+    });
+    tl.set("#flood", { opacity:1 }, S_FLOOD);
+    bubbles.forEach((b,i)=>{
+      const bw = 250, bh = 78;
+      const x = clamp(rnd(60, W-bw-60) + (i%2)*30, 40, W-bw-40);
+      const y = clamp(rnd(120, H-bh-160) + rnd(-20,20), 100, H-bh-120);
+      gsap.set(b, { x, y });
+      tl.from(b, { scale:0, opacity:0, ease:"back.out(2)", duration:0.3 }, S_FLOOD + 0.06 + i*0.05);   // ACCENTED pops in SOUND cues
+      tl.to(b, { y:"+=8", duration:0.9, yoyo:true, repeat:1, ease:"sine.inOut" }, S_FLOOD+0.7+i*0.03); // idle float
+    });
+    // converge to center (wash), cursor click, then keep the hot ones + fade rest
+    const T_CONV = S_FLOOD + 0.8;
+    bubbles.forEach(b => tl.to(b, { x:CX-125, y:CY-39, scale:0.5, opacity:0.0, ease:"power3.in", duration:0.5, overwrite:"auto" }, T_CONV));
+    tl.fromTo("#cursor", { opacity:0, x:0, y:0 }, { opacity:1, duration:0.2 }, T_CONV+0.5);
+    tl.to("#cursor", { scale:0.8, duration:0.08, yoyo:true, repeat:1 }, T_CONV+0.8);   // click at 3.8 (see cues)
+    tl.to("#flood, #cursor", { opacity:0, duration:0.3 }, S_SURF-0.3);
+
+    // ---------- SCENE 3: product surface (camera push + count-up) ----------
+    tl.set("#surface", { opacity:1 }, S_SURF);
+    tl.from("#win", { rotationY:-40, z:-600, x:260, scale:0.9, opacity:0, filter:"blur(11px)", duration:0.7 }, S_SURF); // 3D fly-in / whoosh 4.6
+    // source chips pop in (type/confirm cues live here)
+    const SRC = ["Slack","Gmail","Notion","Calendar","Drive","Linear"];  // placeholder sources — swap for yours
+    const srcrow = $("#srcrow");
+    SRC.forEach(s => { const el=document.createElement("div"); el.className="src"; el.textContent=s; srcrow.appendChild(el); });
+    srcrow.querySelectorAll(".src").forEach((el,i)=>
+      tl.to(el, { opacity:1, y:0, duration:0.3, ease:"back.out(2)" }, S_SURF+0.9+i*0.14));
+    tl.to("#confirm", { opacity:1, duration:0.4 }, S_SURF+1.6);                           // confirm (warm tok) 6.1
+    // camera push into the hub, then count 0 -> 60 with a scale punch (coins ascending)
+    tl.to("#win", { scale:1.28, x:180, y:60, duration:0.9, overwrite:"auto" }, S_SURF+2.1); // zoomin 6.6
+    const counter = $("#count"); const label = $("#scorelabel");
+    [10,20,30,40,50,60].forEach((v,i)=>{
+      const t = S_SURF+2.9+i*0.14;                                                          // coin cascade 7.4..8.1
+      tl.call(()=>{ counter.textContent=v; label.textContent=v+" synced"; }, null, t);
+      tl.fromTo(counter, { scale:1.3 }, { scale:1, duration:0.22 }, t);
+      tl.to("#hub", { scale:1+(i+1)*0.03, duration:0.2 }, t);
+    });
+    tl.to("#win", { scale:1.1, filter:"blur(10px)", opacity:0, duration:0.4 }, S_END-0.35); // pull out to endcard
+
+    // ---------- SCENE 4: explosion endcard ----------
+    tl.set("#surface", { opacity:0 }, S_END-0.05);
+    tl.set("#endcard", { opacity:1 }, S_END);
+    // shards
+    const shwrap = $("#shards");
+    for (let i=0;i<22;i++){ const el=document.createElement("i"); shwrap.appendChild(el); }
+    const shards = shwrap.querySelectorAll("i");
+    // riser lead-in on the card, then BOOM
+    tl.from("#endcard .card", { opacity:0, scale:0.9, duration:0.5 }, S_END);
+    const B = S_END + 0.6;   // boom at ~9.3 (matches cues)
+    tl.fromTo("#flash", { opacity:0 }, { opacity:0.9, duration:0.06, yoyo:true, repeat:1 }, B);
+    tl.fromTo("#disc",  { scale:0, opacity:0.9 }, { scale:6, opacity:0, duration:0.5 }, B);
+    tl.fromTo("#shock", { scale:0, opacity:0.8, borderWidth:40 }, { scale:5, opacity:0, borderWidth:0, duration:0.6 }, B);
+    shards.forEach((el,i)=>{ const a=i/22*Math.PI*2, d=760;
+      tl.fromTo(el, { x:0, y:0, opacity:1, scale:1.4 },
+        { x:Math.cos(a)*d, y:Math.sin(a)*d, rotation:rnd(-180,180), opacity:0, scale:0.4, duration:0.7 }, B); });
+    [[7,0],[-6,4],[5,-5],[-4,3],[0,0]].forEach(([x,y],i)=> tl.set("#stage",{ x,y }, B+i*0.03)); // screen shake
+    // value lines settle in after the burst (kinetic fly-in) + hold to resolve
+    tl.from("#endcard .kicker", { opacity:0, y:-16, duration:0.5 }, B+0.3);
+    tl.from("#endcard .line", { opacity:0, y:40, filter:"blur(8px)", duration:0.7 }, B+0.4);
+    tl.to("#endcard .card", { scale:1.02, duration:1.2 }, B+0.5);   // slow settle toward the resolve swell
+
+    tl.set({}, {}, DUR);   // pin timeline length
+    window.__timelines["main"] = tl;
+  </script>
+</body>
+</html>

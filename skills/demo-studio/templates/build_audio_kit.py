@@ -27,7 +27,7 @@ KIT = os.path.join(ROOT, 'sfx')
 #   (time_in_seconds, token, gain_dB, semitones)
 # token = a filename in sfx/ without .wav. gain 0 = loudest; -14 is a normal pop.
 # semitones = pitch shift (vary +/-2-3 on repeated pops so they don't machine-gun).
-# The list below is a worked ~10s demo (see example/starter.html) — replace with yours.
+# The list below is a worked ~10s demo (see example/index.html) — replace with yours.
 # ---------------------------------------------------------------------------
 CUES = [
     # intro: logo thump + tagline pop

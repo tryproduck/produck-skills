@@ -13,9 +13,10 @@ on first use. There is nothing to configure and no account to create.
 
 ## The fast way (recommended)
 
+From the skill folder:
+
 ```bash
-git clone https://github.com/LucaXav/DemoStudio.git
-cd DemoStudio
+cd skills/demo-studio
 ./setup.sh
 ```
 

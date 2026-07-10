@@ -3,7 +3,7 @@
 DemoStudio — build the SFX kit.
 
 Every sound is SYNTHESIZED from numpy (no samples, no external audio files), so the
-whole kit is 100% original and safe to ship under MIT. Run this once to (re)generate
+whole kit is 100% original with no third-party license strings attached. Run this once to (re)generate
 `sfx/*.wav`; the repo ships the pre-rendered output so you don't have to.
 
     pip install numpy soundfile

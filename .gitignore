@@ -1,0 +1,5 @@
+.DS_Store
+
+# demo-studio render outputs (built locally, never committed)
+skills/demo-studio/example/out/
+skills/demo-studio/example/master.wav

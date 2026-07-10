@@ -26,7 +26,7 @@ The repo ships everything you need: an all-original kit in `sfx/`, the synth tha
 ## Why the kit is synthesized
 
 Every sound in `sfx/` is generated from numpy in `templates/make_kit.py` — no samples, no licensed
-files — so the whole kit is original and MIT-clean to ship and reuse. Two reasons beyond licensing:
+files — so the whole kit is original and license-clean to ship and reuse. Two reasons beyond licensing:
 
 - **Dry percussive one-shots** (click, pop, tick, thump, type) are exactly what text-to-audio models
   return *near-silent* on. Synth is simply the right tool.

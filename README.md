@@ -35,6 +35,7 @@ are available the next time your agent starts.
 | --- | --- |
 | [`user-alignment`](skills/user-alignment/SKILL.md) | Turn vague or messy user requests into aligned, agent-executable PRDs — with scope, bounded phases, testable acceptance criteria, and explicit do-not-do boundaries. |
 | [`produck-feedback`](skills/produck-feedback/SKILL.md) | Act on real in-context user feedback: pull a feedback ticket's full context through the Produck MCP and drive a feedback → aligned PRD → build loop. Pairs with `user-alignment`. |
+| [`demo-studio`](skills/demo-studio/SKILL.md) | Build a premium, fully-animated product-demo / launch video from a written brief. Scene-by-scene motion graphics with camera moves, real UI mockups, and a complete original sound kit, rendered from HTML + CSS + GSAP to MP4 via HyperFrames. Ships a runnable example film and a 25-sound synthesized SFX kit. |
 | [`taste`](skills/taste/SKILL.md) | Improve website visual taste with a screenshot-driven hierarchy, trust, spacing, CTA, and consistency loop — so agents ship visibly better UI instead of generic polish. |
 
 More user-experience skills are on the way.
